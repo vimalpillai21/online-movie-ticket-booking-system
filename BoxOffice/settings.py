@@ -82,10 +82,10 @@ WSGI_APPLICATION = 'BoxOffice.wsgi.application'
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.mysql',
-        'NAME': 'eclipse',
-        'USER': 'root',
-        'PASSWORD': 'vimal',
-        'HOST': 'localhost',
+        'NAME': 'movie-db',
+        'USER': 'vimal',
+        'PASSWORD': 'vimal@123',
+        'HOST': 'db',
         'PORT':'3306',
     }
 }

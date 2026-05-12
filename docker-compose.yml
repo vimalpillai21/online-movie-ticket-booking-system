@@ -1,0 +1,63 @@
+version: '3'
+
+services:
+  db:
+    image: mysql:5.7
+    container_name: mysql-container
+    restart: always
+    stop_grace_period: 5s
+    environment:
+      MYSQL_ROOT_PASSWORD: mint
+      MYSQL_DATABASE: movie-db
+      MYSQL_USER: vimal
+      MYSQL_PASSWORD: vimal@123
+    healthcheck:
+      test: mysqladmin ping -h 127.0.0.1 -u $$MYSQL_USER --password=$$MYSQL_PASSWORD
+      start_period: 5s
+      interval: 5s
+      timeout: 5s
+      retries: 55
+    volumes:
+      - mysql_data:/var/lib/mysql
+    networks:
+      - movie-network
+    ports:
+      - "3306:3306"
+  
+  webapp:
+    image: vimalpillai/online-movie-ticket-booking-system:1.0
+    depends_on:
+      db:
+        condition: service_healthy
+    build:
+      context: .
+      dockerfile: Dockerfile
+    environment:
+      DJANGO_SUPERUSER_USERNAME: admin
+      DJANGO_SUPERUSER_EMAIL: admin@gmail.com
+      DJANGO_SUPERUSER_PASSWORD: admin123
+    container_name: movie-app
+    restart: always
+    command: >
+     bash -c "
+        python manage.py makemigrations &&
+        python manage.py migrate &&
+        pwd &&
+        python manage.py createsuperuser --email $$DJANGO_SUPERUSER_EMAIL --noinput || true &&
+        python manage.py loaddata /app/home/fixtures/data.json &&
+        python manage.py runserver 0.0.0.0:8000"
+
+    networks:
+      - movie-network
+    ports:
+      - "8000:8000"
+
+volumes:
+  mysql_data:
+
+networks:
+  movie-network:
+    driver: bridge
+
+
+
