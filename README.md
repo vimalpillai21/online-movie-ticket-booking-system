@@ -18,4 +18,27 @@ This project contains following apps:-
  Movie list view displays the movie.
  Theatre list view displays all the theatres in a city.
  Booking list view displays our booking.
+
+ Here’s a grammatically corrected version of your instructions:
+
+---
+
+### Steps to run the application using Docker and Docker Compose:
+
+1. First, clone the repository to your local machine.
+2. Install Docker.
+3. Switch to the project directory.
+4. Run the following command in the terminal:
+   `docker compose up --build`
+5. Open your browser and go to:
+
+   * Application: [http://localhost:8000/](http://localhost:8000/)
+   * Admin panel: [http://localhost:8000/admin/](http://localhost:8000/admin/)
+6. Update the date and time fields of Show Model from Admin Panel to make shows available for booking in the EndUser Application [http://localhost:8000/](http://localhost:8000/).   
+7. Check the `docker-compose.yml` file for admin credentials.
+8. Enjoy!
+
+---
+
+
  
