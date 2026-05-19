@@ -19,7 +19,6 @@ This project contains following apps:-
  Theatre list view displays all the theatres in a city.
  Booking list view displays our booking.
 
- Here’s a grammatically corrected version of your instructions:
 
 ---
 
