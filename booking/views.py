@@ -99,7 +99,7 @@ class BookingDetailView(DetailView):
     
     def get_object(self,*args,**kwargs):
         btid = self.kwargs.get('btid')
-        obj = get_object_or_404(Booking,id=btid)
+        obj = get_object_or_404(Booking,id=btid,paid_by_id=self.request.user.id)
         return obj
 
 class BookingDeleteView(DeleteView):
@@ -107,5 +107,5 @@ class BookingDeleteView(DeleteView):
     success_url = reverse_lazy('booking:list')    
     def get_object(self,*args,**kwargs):
         btid = self.kwargs.get('btid')
-        obj = get_object_or_404(Booking,id=btid)
+        obj = get_object_or_404(Booking,id=btid,paid_by_id=self.request.user.id)
         return obj
